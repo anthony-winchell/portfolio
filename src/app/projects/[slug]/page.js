@@ -65,12 +65,23 @@ export default async function ProjectPage({ params }) {
         </ul>
         <div className="mt-5 flex flex-wrap gap-5 font-mono text-sm">
           {live && (
-            <a href={live} className={linkClass}>
+            <a
+              href={live}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={linkClass}
+            >
               Live site
             </a>
           )}
           {source.map((link) => (
-            <a key={link.href} href={link.href} className={linkClass}>
+            <a
+              key={link.href}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={linkClass}
+            >
               {link.label}
             </a>
           ))}

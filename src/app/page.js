@@ -28,17 +28,32 @@ export default function Home() {
               building networking and terminal tools in Go.
             </p>
             <div className="mt-5 flex flex-wrap gap-5 font-mono text-sm">
-              <a href={site.github} className={linkClass}>
+              <a
+                href={site.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClass}
+              >
                 GitHub
               </a>
-              <a href={site.linkedin} className={linkClass}>
+              <a
+                href={site.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClass}
+              >
                 LinkedIn
               </a>
               <a href={`mailto:${site.email}`} className={linkClass}>
                 Email
               </a>
               {site.resume && (
-                <a href={site.resume} className={linkClass}>
+                <a
+                  href={site.resume}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass}
+                >
                   Resume
                 </a>
               )}

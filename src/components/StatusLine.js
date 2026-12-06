@@ -100,6 +100,8 @@ export default function StatusLine() {
       <CommandPalette />
       <a
         href={site.github}
+        target="_blank"
+        rel="noopener noreferrer"
         className="px-4 py-2 text-cyan -outline-offset-2 hover:text-pink"
       >
         GitHub

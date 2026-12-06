@@ -77,14 +77,29 @@ export default function AboutPage() {
               <a href={`mailto:${site.email}`} className={linkClass}>
                 Email
               </a>
-              <a href={site.linkedin} className={linkClass}>
+              <a
+                href={site.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClass}
+              >
                 LinkedIn
               </a>
-              <a href={site.github} className={linkClass}>
+              <a
+                href={site.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClass}
+              >
                 GitHub
               </a>
               {site.resume && (
-                <a href={site.resume} className={linkClass}>
+                <a
+                  href={site.resume}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass}
+                >
                   Resume
                 </a>
               )}

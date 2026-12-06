@@ -85,7 +85,8 @@ export default function CommandPalette() {
   function run(command) {
     if (!command) return;
     dialogRef.current.close();
-    if (command.external) window.location.assign(command.href);
+    if (command.href.startsWith("mailto:")) window.location.assign(command.href);
+    else if (command.external) window.open(command.href, "_blank", "noopener");
     else router.push(command.href);
   }
 
