@@ -55,6 +55,14 @@
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-purple;
   }
+
+  /* Every rounded corner is drawn as a squircle. Browsers without
+     corner-shape ignore this and keep the ordinary round corner. */
+  *,
+  ::before,
+  ::after {
+    corner-shape: squircle;
+  }
 }
 
 @layer components {
