@@ -16,7 +16,7 @@ export default function ProjectWindow({ project, flipped }) {
         >
           <Window
             title={preview.title}
-            className="transition group-focus-within:border-purple group-hover:border-purple motion-safe:group-hover:-translate-y-1"
+            activeClass="group-hover:opacity-100 group-focus-within:opacity-100"
           >
             <Preview />
           </Window>
@@ -24,7 +24,10 @@ export default function ProjectWindow({ project, flipped }) {
       )}
 
       <div className="min-w-0 @4xl:col-span-2">
-        <h3 className="text-2xl font-bold">
+        <p aria-hidden="true" className="font-mono text-sm text-comment">
+          ~/projects/{project.file}
+        </p>
+        <h3 className="mt-1 text-3xl font-bold">
           {/* The ::after covers the article, so the whole window is clickable. */}
           <Link
             href={`/projects/${project.slug}`}
@@ -40,6 +43,15 @@ export default function ProjectWindow({ project, flipped }) {
           ))}
         </ul>
         <TechList tech={project.tech} />
+        <p
+          aria-hidden="true"
+          className="mt-6 inline-flex items-center gap-2 font-mono text-sm text-muted group-hover:text-fg"
+        >
+          <kbd className="rounded border border-line bg-bg-dark px-1.5 text-pink">
+            :e
+          </kbd>
+          Read how it works
+        </p>
       </div>
     </article>
   );

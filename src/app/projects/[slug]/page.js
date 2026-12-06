@@ -48,7 +48,12 @@ export default async function ProjectPage({ params }) {
   return (
     <div className="@container mx-auto max-w-6xl space-y-10 px-6 py-10">
       <header className="max-w-3xl">
-        <h1 className="text-4xl font-bold text-purple">{name}</h1>
+        <p aria-hidden="true" className="font-mono text-sm text-comment">
+          ~/projects/{file}
+        </p>
+        <h1 className="mt-1 text-4xl font-bold text-purple sm:text-5xl">
+          {name}
+        </h1>
         <p className="mt-4 text-lg leading-relaxed">{summary}</p>
         <ul
           aria-label="Technologies"

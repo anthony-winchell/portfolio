@@ -7,6 +7,7 @@ const facts = [
   { label: "langs", value: "Go, JavaScript" },
   { label: "web", value: "React, Next.js" },
   { label: "degree", value: "CS, July 2026" },
+  { label: "status", value: "Open to backend roles", accent: true },
 ];
 
 const palette = [
@@ -37,11 +38,16 @@ export default function FetchWindow() {
             <span className="text-muted">@</span>
             <span className="text-pink">portfolio</span>
           </p>
-          <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+          <p aria-hidden="true" className="text-comment">
+            -----------------
+          </p>
+          <dl className="mt-1 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
             {facts.map((fact) => (
               <div key={fact.label} className="contents">
                 <dt className="text-cyan">{fact.label}</dt>
-                <dd>{fact.value}</dd>
+                <dd className={fact.accent ? "text-green" : undefined}>
+                  {fact.value}
+                </dd>
               </div>
             ))}
           </dl>
