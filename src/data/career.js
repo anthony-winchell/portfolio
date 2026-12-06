@@ -9,6 +9,8 @@ export const career = [
     when: "September 2026 to present",
     details: [
       "Software development, infrastructure, automation, AI integration, and IT support in healthcare technology.",
+      "Redesigned the company's Angular websites with mobile layouts, SEO, and analytics.",
+      "Building an automated pipeline that finds healthcare facilities in CMS data and runs outreach toward partnership contracts.",
     ],
   },
   {
