@@ -5,7 +5,7 @@ export default function FloSightShots() {
     <>
       <Image
         src="/projects/flosight-home.webp"
-        alt="The FloSight home page: a drone logo above the heading Aerial Drone Capture and Inspections."
+        alt="The FloSight home page: the heading Your property, from 400 feet up, over an aerial photo of a wooded hillside, with buttons to request a quote or call."
         width={1280}
         height={800}
         sizes="(min-width: 1280px) 1100px, 100vw"

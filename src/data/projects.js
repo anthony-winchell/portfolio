@@ -137,57 +137,78 @@ func reconcileValue[T comparable](p *pending, now time.Time, ours T, theirs *T) 
     file: "flosight.tsx",
     name: "FloSight Drones",
     summary:
-      "Marketing site and lead management dashboard for a drone services business in Central Florida.",
+      "Marketing site, lead dashboard and content admin for a drone services business in Central Florida, backed by a Go API.",
     highlights: [
-      "Private dashboard for reviewing leads and tracking their status",
-      "Spring Boot API with JWT authentication and PostgreSQL",
-      "Next.js front end with validated forms",
+      "Go API with Gin, JWT authentication and PostgreSQL",
+      "Phone alerts for new leads that retry until they're delivered",
+      "Photo uploads resized and stripped of GPS data before storage",
+      "Private dashboard for leads, the photo gallery and news posts",
     ],
-    tech: ["Next.js", "TypeScript", "Spring Boot", "PostgreSQL"],
+    tech: ["Go", "Gin", "PostgreSQL", "Next.js", "TypeScript"],
     live: "https://www.flosightdrones.com/",
     source: [
       {
-        label: "Frontend",
+        label: "Frontend source",
         href: "https://github.com/anthony-winchell/flosight-next",
-      },
-      {
-        label: "Backend",
-        href: "https://github.com/anthony-winchell/flosight-spring",
       },
     ],
     flow: [
       "Consultation form",
       "Zod validation",
-      "Spring Boot API",
-      "Email notification",
+      "Go API (Gin)",
       "PostgreSQL",
-      "Admin dashboard",
+      "Outbox worker",
+      "Push alert (ntfy)",
     ],
     sections: [
       {
         title: "From visitor to lead",
-        text: "The consultation form is validated in the browser with React Hook Form and Zod, then again by the API. A valid request emails the business and is saved as a new lead.",
+        text: "The consultation form is validated in the browser with React Hook Form and Zod, then again by the API's binding rules. A valid request is saved as a new lead first, and only then does the owner get a push notification on their phone, with a button to call the visitor back.",
       },
       {
-        title: "The dashboard",
-        text: "Leads are listed newest first and can be filtered by status. Each one can be opened for its full details, moved from new through contacted, in progress, completed, and archived, or deleted.",
-      },
-      {
-        title: "Access control",
-        text: "The API is stateless. Submitting a lead is public, everything under /api/admin needs a valid JWT, and passwords are hashed with BCrypt. Cross-origin requests are only allowed from the front end.",
+        title: "Alerts that don't get lost",
+        text: "Each lead is saved as not yet notified. A background goroutine sends every lead still waiting, marks it done, and tries again every 30 seconds if the notification service is down. Saving a lead wakes the worker through a channel with room for one signal, so the request never waits on it. A duplicate alert is possible, but a lost lead isn't.",
         code: {
-          file: "config/SecurityConfig.java",
-          text: `.authorizeHttpRequests(auth -> auth
-        .requestMatchers(HttpMethod.OPTIONS,"/**").permitAll()
-        .requestMatchers("/api/auth/**").permitAll()
-        .requestMatchers("/api/leads/**").permitAll()
-        .requestMatchers("/api/admin/**").authenticated()
-        .anyRequest().authenticated())`,
+          file: "internal/outbox/outbox.go",
+          text: `// NotifyNewLead never blocks: if a wake-up is already pending,
+// this one is dropped (the pending pass covers it)
+func (w *Worker) NotifyNewLead(lead.Lead) {
+	select {
+	case w.wake <- struct{}{}:
+	default:
+	}
+}
+
+func (w *Worker) Run(ctx context.Context) {
+	ticker := time.NewTicker(w.interval)
+	defer ticker.Stop()
+	for {
+		w.pass(ctx) // also runs once at startup, to catch up after downtime
+		select {
+		case <-ctx.Done():
+			return
+		case <-ticker.C:
+		case <-w.wake:
+		}
+	}
+}`,
         },
       },
       {
+        title: "The dashboard",
+        text: "Leads are listed newest first, filtered by status, and moved from new through contacted, in progress, completed, and archived. The same dashboard edits the site's photo gallery and publishes news posts written in Markdown, which the public pages pick up within five minutes without a redeploy.",
+      },
+      {
+        title: "Photo uploads",
+        text: "Uploads are checked by their header before decoding, so an oversized image is rejected before it can fill memory. Photos are then rotated upright, shrunk to 2400 pixels on the long edge, and re-encoded as JPEG, which drops GPS and camera data, before going to an S3-compatible bucket.",
+      },
+      {
+        title: "Access control",
+        text: "The API is stateless. Submitting a lead and reading the gallery and posts are public. Everything under /api/admin goes through middleware that checks the JWT, accepting only HMAC signatures, and confirms the admin account still exists. Passwords are hashed with bcrypt, and logins with an unknown username take as long as a wrong password. Cross-origin requests are only allowed from the front end.",
+      },
+      {
         title: "Hosting",
-        text: "The front end runs on Vercel. The API's Fly.io configuration lets it stop when idle and start on the next request, so the form tells visitors that sending may take a moment.",
+        text: "The front end runs on Vercel. The API runs on Fly.io and stops when idle, so on startup it retries the database for up to a minute and runs its migrations. On shutdown it finishes in-flight requests and lets the alert worker complete its current send.",
       },
     ],
   },

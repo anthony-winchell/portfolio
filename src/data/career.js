@@ -5,10 +5,9 @@ export const career = [
     hash: "a3f9c21",
     ref: "HEAD -> main",
     graph: "tip",
-    title: "IT Programmer, AI Automation & Infrastructure Support",
+    title: "Software Engineer",
     when: "September 2026 to present",
     details: [
-      "Automated an internal data pipeline, freeing up the billing team's time for other work.",
       "Software development, infrastructure, automation, AI integration, and IT support in healthcare technology.",
     ],
   },
@@ -32,6 +31,8 @@ export const career = [
     graph: "root",
     title: "Lead Trainer / Server, service industry",
     when: "Nearly a decade",
-    details: ["Trained and mentored staff on operating procedures, point-of-sale systems, and troubleshooting."],
+    details: [
+      "Trained and mentored staff on operating procedures, point-of-sale systems, and troubleshooting.",
+    ],
   },
 ];
